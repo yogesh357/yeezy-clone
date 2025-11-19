@@ -10,6 +10,22 @@ const WooCommerce = new WooCommerceRestApi({
 
 export const getProducts = async () => {
   const products = await WooCommerce.get("products");
-  console.log("++++++++++++++", products);
   return products.data;
+};
+
+export const getProduct = async (id: string) => {
+  const product = await WooCommerce.get("products", {
+    id: parseInt(id),
+  });
+  return product.data;
+};
+
+export const createOrder = async (data: any) => {
+  try {
+    const response = await WooCommerce.post("orders", data);
+    return response.data;
+  } catch (error) {
+    console.error("WooCommerce Order Error:", error);
+    throw new Error("Failed to create order in WooCommerce");
+  }
 };
